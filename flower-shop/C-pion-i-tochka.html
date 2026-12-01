@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C · Пион и точка, цветы (демо)</title>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf6f1;--text:#23201e;--mute:#655c56;--pink:#e4577a;--green:#2f5d46;--line:#e3d6cb;--err:#a8213f}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:400 16px/1.65 Onest,system-ui,sans-serif}
+h1,h2,h3,.logo{font-family:"Playfair Display",Georgia,serif;font-weight:500;line-height:1.1}
+h1{font-size:clamp(52px,11vw,148px);letter-spacing:-.02em}
+h2{font-size:clamp(34px,5vw,60px);margin-bottom:32px}
+h3{font-size:24px}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+section{padding:88px 0}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:24px;padding-bottom:24px}
+.logo{font-size:24px;text-decoration:none;white-space:nowrap}
+.logo b{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--pink);color:#23201e;margin-right:10px;font-size:20px;vertical-align:2px}
+nav{display:flex;gap:28px;font-size:15px}
+nav a{text-decoration:none}nav a:hover{text-decoration:underline;text-decoration-color:var(--pink);text-underline-offset:6px}
+.btn{display:inline-block;background:var(--green);color:#fff;border:2px solid var(--green);border-radius:4px;padding:13px 28px;font:600 16px Onest,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:transparent;color:var(--green)}
+.hero{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;padding-top:32px;padding-bottom:64px}
+.hero h1{grid-column:1/-1;position:relative;z-index:1}
+.dot{display:inline-block;width:.2em;height:.2em;border-radius:50%;background:var(--pink);margin-left:.06em}
+.hero .lead{grid-column:1/5;align-self:start;padding-top:16px}
+.lead p{margin-bottom:24px;font-size:18px;color:var(--mute)}
+.photo{display:flex;align-items:flex-end;padding:16px;font-size:14px;color:var(--text);background:radial-gradient(circle at 70% 30%,#f4b8c6 0 18%,transparent 19%),radial-gradient(circle at 35% 55%,#ee94aa 0 14%,transparent 15%),radial-gradient(circle at 62% 68%,#b9cdb9 0 22%,transparent 23%),#f2e5db}
+.photo span{background:var(--bg);padding:4px 10px}
+.hero .p1{grid-column:5/10;min-height:460px;border-radius:240px 240px 0 0}
+.hero .p2{grid-column:10/13;min-height:260px;align-self:end}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.filters button{background:transparent;color:var(--text);border:1px solid #b9a89b;border-radius:40px;padding:9px 20px;font:inherit;cursor:pointer}
+.filters button:hover{border-color:var(--text)}
+.filters button[aria-pressed=true]{background:var(--text);border-color:var(--text);color:var(--bg)}
+.pricef{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:40px}
+.pricef input{width:240px;max-width:100%;accent-color:var(--green)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 24px;align-items:start}
+.item .photo{aspect-ratio:4/5;margin-bottom:16px}
+.item:nth-child(3n+2){margin-top:56px}
+.item p{color:var(--mute);font-size:15px}
+.item .row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap}
+.item strong{font-size:20px}
+.item .btn{padding:8px 18px;font-size:15px}
+.empty{padding:40px 0;font-size:18px}
+.delivery{background:var(--green);color:#fbf6f1}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:16px 8px 16px 0;border-bottom:1px solid rgba(251,246,241,.25)}
+th{font-weight:400;font-size:14px;opacity:.8}
+.delivery p{margin-top:20px;font-size:14px}
+.care{display:grid;grid-template-columns:5fr 7fr;gap:48px;align-items:start}
+.care dl dt{font:500 26px "Playfair Display",Georgia,serif;margin-bottom:4px}
+.care dl dd{color:var(--mute);padding-bottom:20px;margin-bottom:20px;border-bottom:1px solid var(--line)}
+.care .photo{min-height:360px;border-radius:0 0 240px 240px}
+form{max-width:680px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}
+.full{grid-column:1/-1}
+label{display:block;font-size:14px;color:var(--mute);margin-bottom:6px}
+input[type=text],input[type=tel],input[type=date],select{width:100%;min-width:0;height:50px;background:#fff;color:var(--text);border:1px solid #b9a89b;border-radius:4px;padding:0 14px;font:inherit}
+.err{color:var(--err);font-size:13px;min-height:24px}
+.done{margin-top:16px;color:var(--green);font-weight:600}
+.contacts{border-top:1px solid var(--line)}
+.contacts a.tel{font:500 clamp(30px,6vw,64px) "Playfair Display",Georgia,serif;text-decoration-color:var(--pink);text-underline-offset:8px}
+.contacts p{margin-top:12px}
+footer{padding:28px 0;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+@media(max-width:860px){
+ nav{display:none}
+ section{padding:60px 0}
+ .hero .lead{grid-column:1/-1;padding-top:0}
+ .hero .p1{grid-column:1/9;min-height:300px}
+ .hero .p2{grid-column:9/13;min-height:180px}
+ .grid{grid-template-columns:1fr 1fr}
+ .item:nth-child(3n+2){margin-top:0}
+ .care{grid-template-columns:1fr}
+ .care .photo{min-height:240px}
+}
+@media(max-width:520px){.grid,.fields{grid-template-columns:1fr}.logo{font-size:19px}.logo b{width:32px;height:32px;font-size:17px}header .btn{padding:8px 14px;font-size:14px}.hero{gap:20px 12px}.hero .p2{font-size:12px;padding:8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="wrap">
+ <a class="logo" href="#"><b>C</b>Пион и точка</a>
+ <nav><a href="#catalog">Букеты</a><a href="#delivery">Доставка</a><a href="#care">Уход</a><a href="#contacts">Контакты</a></nav>
+ <a class="btn" href="#order">Заказать</a>
+</header>
+<main>
+<div class="wrap hero">
+ <h1>Цветы вместо тысячи слов<span class="dot" aria-hidden="true"></span></h1>
+ <div class="lead"><p>Собираем букеты в день доставки и привозим по городу. Выберите готовый или опишите, кому и по какому поводу.</p><a class="btn" href="#catalog">Выбрать букет</a></div>
+ <div class="photo p1"><span>Фото: крупный букет пионов в руках</span></div>
+ <div class="photo p2"><span>Фото: витрина магазина</span></div>
+</div>
+
+<section id="catalog"><div class="wrap">
+ <h2>Букеты</h2>
+ <div class="filters" role="group" aria-label="Повод">
+  <button type="button" aria-pressed="true" data-f="all">Все</button>
+  <button type="button" aria-pressed="false" data-f="birthday">День рождения</button>
+  <button type="button" aria-pressed="false" data-f="date">Свидание</button>
+  <button type="button" aria-pressed="false" data-f="wedding">Свадьба</button>
+  <button type="button" aria-pressed="false" data-f="thanks">Спасибо</button>
+ </div>
+ <div class="pricef"><label for="max">Цена до <b id="maxOut"></b></label><input id="max" type="range" min="2000" max="7000" step="500" value="7000"></div>
+ <div class="grid" id="grid" aria-live="polite"></div>
+ <p class="empty" id="empty" hidden>По этим условиям букетов нет. Увеличьте цену или выберите другой повод.</p>
+</div></section>
+
+<section class="delivery" id="delivery"><div class="wrap">
+ <h2>Доставка</h2>
+ <table>
+  <thead><tr><th>Зона</th><th>Срок</th><th>Цена</th></tr></thead>
+  <tbody>
+   <tr><td>Центр</td><td>от 1 часа</td><td>300 ₽</td></tr>
+   <tr><td>Остальные районы</td><td>от 2 часов</td><td>500 ₽</td></tr>
+   <tr><td>Пригород</td><td>от 3 часов</td><td>800 ₽</td></tr>
+   <tr><td>Самовывоз</td><td>от 30 минут</td><td>бесплатно</td></tr>
+  </tbody>
+ </table>
+ <p>Сроки и цены примерные. Доставляем ежедневно с 9:00 до 21:00.</p>
+</div></section>
+
+<section id="care"><div class="wrap care">
+ <div class="photo"><span>Фото: букет в вазе на подоконнике</span></div>
+ <div><h2>Чтобы стояли дольше</h2>
+ <dl>
+  <dt>Подрежьте стебли</dt><dd>Наискосок на 1–2 сантиметра острым ножом или секатором.</dd>
+  <dt>Уберите нижние листья</dt><dd>Всё, что окажется в воде, быстро загнивает.</dd>
+  <dt>Меняйте воду</dt><dd>Каждый день, вазу при этом ополаскивайте.</dd>
+  <dt>Найдите прохладное место</dt><dd>Подальше от батареи, прямого солнца, сквозняка и фруктов.</dd>
+ </dl></div>
+</div></section>
+
+<section id="order"><div class="wrap">
+ <h2>Заказать букет</h2>
+ <form id="form" novalidate>
+  <div class="fields">
+   <div class="full"><label for="bouquet">Букет</label><select id="bouquet"><option value="">Выберите букет</option></select><div class="err" id="eBouquet"></div></div>
+   <div><label for="name">Ваше имя</label><input id="name" type="text" autocomplete="name"><div class="err" id="eName"></div></div>
+   <div><label for="phone">Телефон</label><input id="phone" type="tel" autocomplete="tel" placeholder="+7 (000) 000-00-00"><div class="err" id="ePhone"></div></div>
+   <div><label for="date">Дата доставки</label><input id="date" type="date"><div class="err" id="eDate"></div></div>
+   <div><label for="address">Адрес доставки</label><input id="address" type="text" autocomplete="street-address"><div class="err" id="eAddress"></div></div>
+  </div>
+  <button class="btn" type="submit">Заказать</button>
+  <p class="done" id="done" role="status"></p>
+ </form>
+</div></section>
+
+<section class="contacts" id="contacts"><div class="wrap">
+ <h2>Контакты</h2>
+ <a class="tel" href="tel:+70000000000">+7 (000) 000-00-00</a>
+ <p>ул. Примерная, 3. Ежедневно с 9:00 до 21:00.</p>
+</div></section>
+</main>
+<footer><div class="wrap">Демонстрационный проект C. Цветочный магазин «Пион и точка» вымышленный. Цены примерные.</div></footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const money=n=>n.toLocaleString('ru-RU')+' ₽';
+const items=[
+ ['Первое свидание','Кустовые розы и эвкалипт',2400,['date']],
+ ['Пионовое облако','Розовые пионы в крафте',4800,['date','birthday']],
+ ['Большое спасибо','Тюльпаны и маттиола',2000,['thanks']],
+ ['Именинный','Герберы, хризантемы и зелень',3200,['birthday','thanks']],
+ ['Букет невесты','Белые пионы и ранункулюсы',6500,['wedding']],
+ ['Садовый','Гортензия, лизиантус и розы',3900,['birthday','wedding']]
+];
+let occ='all';
+items.forEach(([n,,p],i)=>$('bouquet').add(new Option(`${n}, ${money(p)}`,i)));
+function render(){
+  const max=Number($('max').value);$('maxOut').textContent=money(max);
+  const list=items.map((x,i)=>[...x,i]).filter(([,,p,o])=>p<=max&&(occ==='all'||o.includes(occ)));
+  $('grid').innerHTML=list.map(([n,d,p,,i])=>`<article class="item"><div class="photo"><span>Фото: «${n}»</span></div><h3>${n}</h3><p>${d}</p><div class="row"><strong>${money(p)}</strong><button class="btn" type="button" data-i="${i}" aria-label="Заказать «${n}»">Заказать</button></div></article>`).join('');
+  $('empty').hidden=list.length>0;
+}
+document.querySelector('.filters').onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;
+  occ=b.dataset.f;
+  document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  render();
+};
+$('max').oninput=render;render();
+$('grid').onclick=e=>{
+  const b=e.target.closest('[data-i]');if(!b)return;
+  $('bouquet').value=b.dataset.i;$('eBouquet').textContent='';$('done').textContent='';
+  $('order').scrollIntoView();$('name').focus({preventScroll:true});
+};
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+$('date').min=iso(new Date());
+$('form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const v=id=>$(id).value.trim();
+  const checks=[
+    ['bouquet','eBouquet',v('bouquet')?'':'Выберите букет'],
+    ['name','eName',v('name').length>=2?'':'Напишите имя'],
+    ['phone','ePhone',/^[78]\d{10}$/.test(v('phone').replace(/\D/g,''))?'':'Введите 11 цифр номера'],
+    ['date','eDate',v('date')&&v('date')>=iso(new Date())?'':'Выберите сегодняшнюю или будущую дату'],
+    ['address','eAddress',v('address').length>=5?'':'Укажите улицу и дом']
+  ];
+  let first=null;
+  checks.forEach(([id,er,msg])=>{$(er).textContent=msg;$(id).setAttribute('aria-invalid',!!msg);if(msg&&!first)first=$(id)});
+  $('done').textContent=first?'':'Это демо, заявка не отправлена';
+  if(first)first.focus();
+});
+$('form').addEventListener('input',()=>$('done').textContent='');
+</script>
+</body>
+</html>

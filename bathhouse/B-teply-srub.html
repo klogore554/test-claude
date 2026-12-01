@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B · Тёплый Сруб, баня (демо)</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1e1712;--wood:#2a2018;--line:#4a3a2c;--text:#f1e7da;--mute:#c2b19f;--acc:#d9813f;--err:#ffa08a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:400 16px/1.7 Manrope,system-ui,sans-serif}
+h1,h2,h3,.logo,.price{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.1}
+h1{font-size:clamp(52px,9vw,112px)}
+h2{font-size:clamp(38px,5vw,60px);margin-bottom:32px}
+h3{font-size:34px;margin-bottom:8px}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+section{padding:88px 0}
+:focus-visible{outline:3px solid var(--text);outline-offset:3px}
+.btn{display:inline-block;background:var(--acc);color:#1e1712;border:1px solid var(--acc);border-radius:40px;padding:14px 34px;font:600 16px Manrope,system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:background .4s,color .4s}
+.btn:hover{background:transparent;color:var(--acc)}
+.hero{position:relative;overflow:hidden;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;
+ background:repeating-linear-gradient(180deg,transparent 0 86px,rgba(0,0,0,.45) 86px 92px),repeating-linear-gradient(178deg,rgba(217,129,63,.07) 0 2px,transparent 2px 13px),linear-gradient(#30231a,#1e1712)}
+.top{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:24px;width:100%}
+.logo{font-size:28px;text-decoration:none}
+.logo b{color:var(--acc);margin-right:10px}
+nav{display:flex;gap:28px;font-size:14px}
+nav a{text-decoration:none}nav a:hover{color:var(--acc)}
+.herobody{position:relative;z-index:2;margin:auto;width:100%;padding-bottom:40px}
+.herobody h1{max-width:760px}
+.herobody p{max-width:460px;margin:20px 0 32px;color:var(--mute);font-size:18px}
+.rings{position:absolute;right:-160px;bottom:-160px;width:620px;height:620px;border-radius:50%;
+ background:repeating-radial-gradient(circle at 47% 53%,#6b4a30 0 3px,#3d2b1e 5px 22px,#4c3524 24px 27px);
+ box-shadow:0 0 0 18px #241a13;opacity:.7}
+.steam{position:absolute;bottom:-80px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(241,231,218,.17),transparent 68%);animation:rise 13s ease-in infinite;opacity:0;pointer-events:none}
+.s2{left:35%;animation-delay:4s}.s1{left:8%}.s3{left:66%;animation-delay:8s}
+@keyframes rise{0%{transform:translateY(0) scale(.7);opacity:0}30%{opacity:1}100%{transform:translateY(-620px) translateX(60px) scale(1.8);opacity:0}}
+.photo{display:flex;align-items:flex-end;padding:16px;min-height:260px;border-radius:160px 160px 8px 8px;justify-content:center;text-align:center;background:repeating-linear-gradient(90deg,#3a2a1e 0 34px,#332519 34px 36px);color:var(--text);font-size:14px}
+.halls{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.hall{background:var(--wood);border-radius:168px 168px 16px 16px;padding:8px 8px 32px;display:flex;flex-direction:column}
+.hall>div:not(.photo){padding:24px 24px 0;display:flex;flex-direction:column;flex:1}
+.price{font-size:30px;color:var(--acc);margin:4px 0 16px}
+.hall ul{list-style:none;margin-bottom:24px;flex:1}
+.hall li{padding:8px 0;border-bottom:1px solid var(--line)}
+.hall .btn{align-self:flex-start}
+.extra{list-style:none;max-width:720px}
+.extra li{display:flex;justify-content:space-between;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.extra span:last-child{color:var(--acc);white-space:nowrap}
+.rules{background:var(--wood)}
+.rules ul{columns:2;column-gap:56px;padding-left:20px}
+.rules li{break-inside:avoid;margin-bottom:16px}
+.rules li::marker{color:var(--acc)}
+.note{color:var(--mute);font-size:14px;margin-top:16px}
+form{max-width:640px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}
+label{display:block;font-size:14px;color:var(--mute);margin-bottom:6px}
+input,select{width:100%;min-width:0;height:52px;background:var(--wood);color:var(--text);border:1px solid #6a5440;border-radius:10px;padding:0 14px;font:inherit;color-scheme:dark}
+.err{color:var(--err);font-size:13px;min-height:24px}
+.done{margin-top:16px;color:var(--acc);font-weight:600}
+.contacts{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.contacts p{margin-bottom:12px}
+.contacts a{font:600 36px "Cormorant Garamond",Georgia,serif}
+footer{border-top:1px solid var(--line);padding:32px 0;color:var(--mute);font-size:14px}
+@media(max-width:780px){
+ nav{display:none}
+ section{padding:60px 0}
+ .halls,.contacts{grid-template-columns:1fr}
+ .rules ul{columns:1}
+ .rings{width:380px;height:380px;right:-150px;bottom:-150px}
+}
+@media(max-width:480px){.row{grid-template-columns:1fr}.logo{font-size:20px;white-space:nowrap}.logo b{margin-right:6px}.top .btn{padding:8px 12px;font-size:13px}}
+ .rings{transform:perspective(900px) rotateY(-18deg) rotateX(8deg);animation:ring-float 8s ease-in-out infinite}
+@keyframes ring-float{50%{transform:perspective(900px) rotateY(-8deg) rotateX(3deg) translateY(-12px)}}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .75s ease,transform .75s ease}
+.reveal.visible,.reveal:focus-within{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="hero">
+ <div class="rings" aria-hidden="true"></div>
+ <div class="steam s1" aria-hidden="true"></div><div class="steam s2" aria-hidden="true"></div><div class="steam s3" aria-hidden="true"></div>
+ <header class="wrap top">
+  <a class="logo" href="#"><b>B</b>Тёплый Сруб</a>
+  <nav><a href="#halls">Залы</a><a href="#extra">Услуги</a><a href="#rules">Правила</a><a href="#contacts">Контакты</a></nav>
+  <a class="btn" href="#book">Забронировать</a>
+ </header>
+ <div class="herobody wrap">
+  <h1>Жаркая парная и&nbsp;тихий вечер</h1>
+  <p>Баня на дровах для семьи и компании. Выберите зал и позвоните, чтобы согласовать дату и время.</p>
+  <a class="btn" href="#book">Узнать о бронировании</a>
+ </div>
+</div>
+
+<main>
+<section id="halls"><div class="wrap">
+ <h2>Два зала</h2>
+ <div class="halls">
+  <article class="hall"><div class="photo">Фото: малый зал, стол у печи</div><div>
+   <h3>Малый сруб</h3><p>До 4 гостей</p><p class="price">1 800 ₽ за час</p>
+   <ul><li>Парная на дровах</li><li>Купель с холодной водой</li><li>Комната отдыха и чайный стол</li><li>Душ</li></ul>
+   <a class="btn" href="#book">Узнать о бронировании</a>
+  </div></article>
+  <article class="hall"><div class="photo">Фото: большой зал, парная с полками</div><div>
+   <h3>Большой сруб</h3><p>До 10 гостей</p><p class="price">3 200 ₽ за час</p>
+   <ul><li>Просторная парная на дровах</li><li>Бассейн</li><li>Гостиная с большим столом</li><li>Мангальная зона</li></ul>
+   <a class="btn" href="#book">Узнать о бронировании</a>
+  </div></article>
+ </div>
+</div></section>
+
+<section id="extra"><div class="wrap">
+ <h2>Дополнительно</h2>
+ <ul class="extra">
+  <li><span>Берёзовый или дубовый веник</span><span>350 ₽</span></li>
+  <li><span>Парение с пармастером, 30 минут</span><span>2 000 ₽</span></li>
+  <li><span>Комплект: простыня, полотенце, тапочки</span><span>300 ₽</span></li>
+  <li><span>Травяной чай с мёдом, чайник</span><span>400 ₽</span></li>
+  <li><span>Дрова и уголь для мангала</span><span>500 ₽</span></li>
+ </ul>
+ <p class="note">Цены примерные.</p>
+</div></section>
+
+<section class="rules" id="rules"><div class="wrap">
+ <h2>Правила посещения</h2>
+ <ul>
+  <li>Минимальная бронь: 2 часа.</li>
+  <li>Приходите вовремя: время брони не сдвигается.</li>
+  <li>Дети посещают баню только вместе со взрослыми.</li>
+  <li>В нетрезвом состоянии в парную не допускаем.</li>
+  <li>Если есть проблемы с сердцем или давлением, сначала посоветуйтесь с врачом.</li>
+  <li>Об отмене предупредите не позже чем за сутки.</li>
+ </ul>
+</div></section>
+
+<section id="book"><div class="wrap">
+ <h2>Запланируйте отдых</h2>
+ <p>Чтобы уточнить свободное время и договориться о визите, позвоните нам.</p>
+ <p class="note">Телефон пока не указан — добавьте рабочий номер для связи.</p>
+ <a class="btn" href="#contacts">Контакты для звонка</a>
+</div></section>
+
+<section id="contacts"><div class="wrap contacts">
+ <div><h2>Как нас найти</h2><p>Телефон пока не указан</p><p>ул. Примерная, 2</p><p>Ежедневно с 10:00 до 24:00</p></div>
+ <div class="photo">Фото: сруб снаружи вечером, свет в окнах</div>
+</div></section>
+</main>
+<footer><div class="wrap">Демонстрационный проект B. Баня «Тёплый Сруб» вымышленная.</div></footer>
+
+<script>
+(function(){
+ if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+ const items=document.querySelectorAll('main section .wrap');
+ const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
+   if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}
+ }),{threshold:0.08});
+ items.forEach(item=>{item.classList.add('reveal');observer.observe(item)});
+})();
+</script>
+</body>
+</html>

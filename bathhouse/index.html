@@ -1,0 +1,1545 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1E1712">
+  <meta name="description" content="Тёплый Сруб — вымышленная баня с паровыми залами. Демонстрационный лендинг с выбором даты и времени.">
+  <title>Тёплый Сруб — баня по записи</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap');
+
+    :root {
+      --bg: #1E1712;
+      --bg-deep: #150F0B;
+      --text: #F1E7DA;
+      --muted: rgba(241, 231, 218, .68);
+      --faint: rgba(241, 231, 218, .42);
+      --accent: #D9813F;
+      --accent-soft: rgba(217, 129, 63, .16);
+      --line: rgba(241, 231, 218, .14);
+      --card: rgba(241, 231, 218, .045);
+      --error: #F2B08A;
+      --display: 'Cormorant Garamond', Georgia, serif;
+      --body: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --radius: 20px;
+      --max: 1180px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      overflow-x: hidden;
+      color: var(--text);
+      background: var(--bg);
+      font-family: var(--body);
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Тёплый фон и деревянная фактура — полностью на CSS */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background:
+        radial-gradient(ellipse at 12% 8%, rgba(217, 129, 63, .10), transparent 46%),
+        radial-gradient(ellipse at 88% 78%, rgba(217, 129, 63, .075), transparent 42%),
+        linear-gradient(180deg, #1E1712 0%, #19120E 62%, var(--bg-deep) 100%);
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: .55;
+      mix-blend-mode: soft-light;
+      background-image:
+        repeating-linear-gradient(90deg, rgba(241, 231, 218, .035) 0 1px, transparent 1px 7px),
+        repeating-linear-gradient(90deg, rgba(0, 0, 0, .16) 0 2px, transparent 2px 13px),
+        repeating-linear-gradient(0deg, rgba(241, 231, 218, .012) 0 1px, transparent 1px 9px);
+    }
+
+    h1, h2, h3, p, figure { margin: 0; }
+
+    a { color: inherit; }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    [hidden] { display: none !important; }
+
+    ::selection {
+      color: var(--bg-deep);
+      background: var(--accent);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max);
+      margin-inline: auto;
+      padding-inline: clamp(20px, 5vw, 48px);
+    }
+
+    .section {
+      position: relative;
+      padding-block: clamp(72px, 10vw, 120px);
+      scroll-margin-top: 20px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 32px;
+      margin-bottom: clamp(32px, 5vw, 52px);
+    }
+
+    .kicker {
+      display: block;
+      margin-bottom: 14px;
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .24em;
+      text-transform: uppercase;
+    }
+
+    .section-title {
+      font-family: var(--display);
+      font-size: clamp(38px, 5vw, 62px);
+      font-weight: 500;
+      line-height: 1.04;
+      letter-spacing: -.015em;
+    }
+
+    .section-lead {
+      max-width: 430px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 54px;
+      padding: 0 26px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: transform .28s ease, background-color .28s ease, border-color .28s ease, color .28s ease, box-shadow .28s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, .28);
+    }
+
+    .btn--primary {
+      color: #24160D;
+      background: var(--accent);
+    }
+
+    .btn--primary:hover { background: #E89350; }
+
+    .btn--ghost {
+      color: var(--text);
+      border-color: var(--line);
+      background: rgba(241, 231, 218, .03);
+    }
+
+    .btn--ghost:hover {
+      color: var(--accent);
+      border-color: rgba(217, 129, 63, .55);
+    }
+
+    /* Шапка */
+    .site-header {
+      position: absolute;
+      inset: 0 0 auto;
+      z-index: 40;
+      padding-block: 22px;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      flex: 0 0 auto;
+      border: 1px solid rgba(217, 129, 63, .45);
+      border-radius: 12px;
+      color: var(--accent);
+      background: var(--accent-soft);
+      font-family: var(--display);
+      font-size: 19px;
+      letter-spacing: .02em;
+    }
+
+    .brand-name {
+      display: block;
+      font-family: var(--display);
+      font-size: 23px;
+      font-weight: 600;
+      line-height: 1.05;
+      letter-spacing: .01em;
+    }
+
+    .brand-sub {
+      display: block;
+      margin-top: 3px;
+      color: var(--faint);
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+    }
+
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(18px, 2.4vw, 32px);
+    }
+
+    .site-nav a {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: color .25s ease;
+    }
+
+    .site-nav a:hover { color: var(--accent); }
+
+    .site-nav .nav-phone { display: none; }
+
+    .header-cta {
+      min-height: 42px;
+      padding-inline: 20px;
+      font-size: 11px;
+    }
+
+    .menu-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      color: var(--text);
+      background: rgba(241, 231, 218, .04);
+    }
+
+    .menu-toggle span,
+    .menu-toggle span::before,
+    .menu-toggle span::after {
+      display: block;
+      width: 18px;
+      height: 1px;
+      background: currentColor;
+      transition: transform .25s ease, opacity .25s ease;
+    }
+
+    .menu-toggle span { position: relative; }
+    .menu-toggle span::before,
+    .menu-toggle span::after {
+      content: "";
+      position: absolute;
+      left: 0;
+    }
+    .menu-toggle span::before { top: -6px; }
+    .menu-toggle span::after { top: 6px; }
+
+    .menu-toggle[aria-expanded="true"] span { background: transparent; }
+    .menu-toggle[aria-expanded="true"] span::before { transform: translateY(6px) rotate(45deg); }
+    .menu-toggle[aria-expanded="true"] span::after { transform: translateY(-6px) rotate(-45deg); }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      display: flex;
+      align-items: center;
+      min-height: 100vh;
+      min-height: 100svh;
+      padding-top: 116px;
+      padding-bottom: 72px;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: -24%;
+      left: 32%;
+      width: 62vw;
+      height: 62vw;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(217, 129, 63, .10), transparent 65%);
+      filter: blur(30px);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+      align-items: center;
+      gap: clamp(36px, 6vw, 84px);
+      width: 100%;
+    }
+
+    .hero-copy { max-width: 620px; }
+
+    .hero-title {
+      margin-top: 4px;
+      font-family: var(--display);
+      font-size: clamp(58px, 7.6vw, 100px);
+      font-weight: 500;
+      line-height: .92;
+      letter-spacing: -.025em;
+    }
+
+    .hero-title em {
+      color: var(--accent);
+      font-style: italic;
+    }
+
+    .hero-lead {
+      max-width: 510px;
+      margin-top: 28px;
+      color: var(--muted);
+      font-size: clamp(15px, 1.4vw, 17px);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 36px;
+    }
+
+    .hero-note {
+      margin-top: 26px;
+      color: var(--faint);
+      font-size: 12px;
+      letter-spacing: .02em;
+    }
+
+    .hero-note::before {
+      content: "";
+      display: inline-block;
+      width: 22px;
+      height: 1px;
+      margin-right: 10px;
+      vertical-align: middle;
+      background: var(--accent);
+    }
+
+    /* Иллюстративные фотографии Wikimedia Commons, авторы указаны под снимками. */
+    .photo-slot {
+      background-image: linear-gradient(180deg,rgba(20,14,10,.08),rgba(20,14,10,.38)), url('https://upload.wikimedia.org/wikipedia/commons/e/ef/Sauna_of_the_spa_at_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg');
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: 100%;
+      overflow: hidden;
+      border: 1px dashed rgba(241, 231, 218, .28);
+      border-radius: 22px;
+      background-color: #2B2018;
+      box-shadow: inset 0 0 60px rgba(0, 0, 0, .35);
+    }
+
+    .photo-slot::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: .6;
+      background:
+        radial-gradient(ellipse at 24% 66%, rgba(0, 0, 0, .24), transparent 19%),
+        radial-gradient(ellipse at 76% 34%, rgba(0, 0, 0, .20), transparent 16%);
+      mix-blend-mode: multiply;
+    }
+
+    .photo-slot::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center, transparent 42%, rgba(10, 7, 5, .42) 100%);
+      pointer-events: none;
+    }
+
+    .photo-slot--hero {
+      height: min(62vh, 560px);
+      min-height: 380px;
+      border-radius: 28px;
+    }
+
+    .photo-slot--hall { aspect-ratio: 16 / 10; min-height: 180px; border-radius: 15px; }
+    .photo-slot--rules { height: 260px; }
+
+    .slot-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .slot-icon {
+      display: grid;
+      place-items: center;
+      width: 46px;
+      height: 46px;
+      margin-bottom: 6px;
+      border: 1px solid rgba(217, 129, 63, .55);
+      border-radius: 50%;
+      color: var(--accent);
+      background: rgba(30, 23, 18, .55);
+    }
+
+    .slot-icon svg { width: 21px; height: 21px; }
+
+    .slot-label {
+      font-family: var(--display);
+      font-size: 24px;
+      line-height: 1.1;
+    }
+
+    .slot-hint {
+      color: var(--faint);
+      font-size: 11px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .photo-caption {
+      margin-top: 12px;
+      color: var(--faint);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .photo-caption strong {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* Лёгкий пар на CSS */
+    .steam {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      overflow: hidden;
+      border-radius: inherit;
+      pointer-events: none;
+    }
+
+    .steam i {
+      position: absolute;
+      bottom: -20%;
+      left: var(--x, 50%);
+      width: var(--w, 35%);
+      height: var(--h, 45%);
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(241, 231, 218, .19), rgba(241, 231, 218, .05) 46%, transparent 72%);
+      filter: blur(13px);
+      opacity: 0;
+      animation: steam-rise 11s ease-in-out infinite;
+      animation-delay: var(--d, 0s);
+    }
+
+    @keyframes steam-rise {
+      0%   { transform: translate3d(0, 18%, 0) scale(.78); opacity: 0; }
+      28%  { opacity: .62; }
+      72%  { opacity: .26; }
+      100% { transform: translate3d(var(--drift, 26px), -125%, 0) scale(1.5); opacity: 0; }
+    }
+
+    /* Залы */
+    .halls-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .hall-card {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: linear-gradient(145deg, rgba(241, 231, 218, .06), rgba(241, 231, 218, .02));
+      transition: transform .35s ease, border-color .35s ease, box-shadow .35s ease;
+    }
+
+    .hall-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(217, 129, 63, .45);
+      box-shadow: 0 24px 50px rgba(0, 0, 0, .24);
+    }
+
+    .hall-body { padding: 22px 10px 8px; }
+
+    .hall-title-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .hall-card h3 {
+      font-family: var(--display);
+      font-size: 34px;
+      font-weight: 500;
+      line-height: 1.1;
+    }
+
+    .hall-tag {
+      flex: 0 0 auto;
+      color: var(--accent);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    .hall-description {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .specs {
+      display: grid;
+      gap: 11px;
+      margin-top: 22px;
+    }
+
+    .spec-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 11px;
+      border-bottom: 1px dashed var(--line);
+    }
+
+    .spec-label {
+      color: var(--faint);
+      font-size: 12px;
+    }
+
+    .spec-value {
+      font-size: 14px;
+      font-weight: 600;
+      text-align: right;
+    }
+
+    .spec-value--accent { color: var(--accent); }
+
+    .amenities-title {
+      margin-top: 22px;
+      color: var(--faint);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    .amenities {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .amenities li {
+      padding: 6px 11px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .price-note {
+      margin-top: 22px;
+      color: var(--faint);
+      font-size: 12px;
+    }
+
+    /* Услуги */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .service-card {
+      position: relative;
+      min-height: 186px;
+      padding: 28px 26px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--card);
+      transition: background-color .3s ease, border-color .3s ease, transform .3s ease;
+    }
+
+    .service-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 26px;
+      width: 34px;
+      height: 1px;
+      background: var(--accent);
+      transition: width .35s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(217, 129, 63, .35);
+      background: rgba(217, 129, 63, .055);
+    }
+
+    .service-card:hover::before { width: calc(100% - 52px); }
+
+    .service-icon {
+      margin-bottom: 18px;
+      color: var(--accent);
+      font-family: var(--display);
+      font-size: 28px;
+      line-height: 1;
+    }
+
+    .service-card h3 {
+      font-family: var(--display);
+      font-size: 25px;
+      font-weight: 500;
+      line-height: 1.15;
+    }
+
+    .service-card p {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .services-note {
+      margin-top: 24px;
+      color: var(--faint);
+      font-size: 12px;
+    }
+
+    /* Правила */
+    .rules-layout {
+      display: grid;
+      grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr);
+      align-items: start;
+      gap: clamp(32px, 6vw, 72px);
+    }
+
+    .rules-aside h3 {
+      margin-bottom: 16px;
+      font-family: var(--display);
+      font-size: 34px;
+      font-weight: 500;
+      line-height: 1.12;
+    }
+
+    .rules-aside > p {
+      margin-bottom: 26px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .rules-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      border-top: 1px solid var(--line);
+    }
+
+    .rules-list li {
+      display: grid;
+      grid-template-columns: 22px 1fr;
+      gap: 14px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .rules-list li::before {
+      content: "";
+      width: 12px;
+      height: 1px;
+      margin-top: 12px;
+      background: var(--accent);
+    }
+
+    /* Бронь */
+    .booking-layout {
+      display: grid;
+      grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr);
+      align-items: start;
+      gap: clamp(32px, 6vw, 70px);
+    }
+
+    .booking-intro .section-lead { margin-top: 4px; }
+
+    .booking-benefits {
+      display: grid;
+      gap: 14px;
+      margin-top: 32px;
+    }
+
+    .booking-benefits div {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .booking-benefits span {
+      flex: 0 0 auto;
+      width: 6px;
+      height: 6px;
+      margin-top: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .form-card {
+      padding: clamp(24px, 4vw, 40px);
+      border: 1px solid rgba(217, 129, 63, .28);
+      border-radius: 26px;
+      background:
+        radial-gradient(circle at 100% 0%, rgba(217, 129, 63, .10), transparent 42%),
+        rgba(241, 231, 218, .045);
+      box-shadow: 0 30px 70px rgba(0, 0, 0, .2);
+    }
+
+    .form-card-title {
+      margin-bottom: 24px;
+      font-family: var(--display);
+      font-size: 30px;
+      font-weight: 500;
+      line-height: 1.1;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px 18px;
+    }
+
+    .field { min-width: 0; }
+    .field--full { grid-column: 1 / -1; }
+
+    .field label {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      min-height: 52px;
+      padding: 0 15px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      color: var(--text);
+      background: rgba(11, 8, 6, .38);
+      color-scheme: dark;
+      transition: border-color .25s ease, background-color .25s ease, box-shadow .25s ease;
+    }
+
+    .field select {
+      appearance: none;
+      padding-right: 42px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9' fill='none'%3E%3Cpath d='M1 1.5 7 7.5l6-6' stroke='%23D9813F' stroke-width='1.5'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 16px center;
+    }
+
+    .field input:hover,
+    .field select:hover { border-color: rgba(241, 231, 218, .28); }
+
+    .field input:focus,
+    .field select:focus {
+      outline: none;
+      border-color: var(--accent);
+      background-color: rgba(11, 8, 6, .55);
+      box-shadow: 0 0 0 3px rgba(217, 129, 63, .12);
+    }
+
+    .field input::placeholder { color: var(--faint); }
+
+    .field input[aria-invalid="true"],
+    .field select[aria-invalid="true"] { border-color: var(--error); }
+
+    .field-hint,
+    .field-error {
+      display: block;
+      min-height: 17px;
+      margin-top: 6px;
+      font-size: 11px;
+      line-height: 1.4;
+    }
+
+    .field-hint { color: var(--faint); }
+    .field-error { color: var(--error); }
+
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      margin-top: 10px;
+    }
+
+    .form-actions .btn { min-width: 190px; }
+
+    .form-fine {
+      max-width: 220px;
+      color: var(--faint);
+      font-size: 11px;
+      line-height: 1.45;
+    }
+
+    .form-status {
+      margin-top: 20px;
+      padding: 15px 17px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      font-size: 13px;
+    }
+
+    .form-status strong {
+      display: block;
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .form-status span {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+    }
+
+    .form-status--ok {
+      border-color: rgba(217, 129, 63, .42);
+      background: var(--accent-soft);
+    }
+
+    .form-status--error {
+      border-color: rgba(242, 176, 138, .42);
+      background: rgba(242, 176, 138, .08);
+      color: var(--error);
+    }
+
+    /* Контакты */
+    .contacts-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .contact-card {
+      padding: 28px 26px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--card);
+    }
+
+    .contact-card--accent {
+      border-color: rgba(217, 129, 63, .35);
+      background: rgba(217, 129, 63, .06);
+    }
+
+    .contact-label {
+      display: block;
+      margin-bottom: 14px;
+      color: var(--faint);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+
+    .contact-value {
+      font-family: var(--display);
+      font-size: clamp(24px, 2.5vw, 32px);
+      line-height: 1.15;
+      text-decoration: none;
+    }
+
+    a.contact-value { transition: color .25s ease; }
+    a.contact-value:hover { color: var(--accent); }
+
+    .contact-card p {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* Подвал */
+    .site-footer {
+      padding-block: 28px;
+      border-top: 1px solid var(--line);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .footer-brand {
+      font-family: var(--display);
+      font-size: 21px;
+    }
+
+    .footer-note {
+      color: var(--faint);
+      font-size: 12px;
+      text-align: right;
+    }
+
+    .footer-note strong {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* Появление при прокрутке */
+    body.js-enabled .reveal {
+      opacity: 0;
+      transform: translateY(30px) scale(.985);
+      transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1);
+    }
+
+    body.js-enabled .reveal:focus-within,
+    body.js-enabled .reveal.is-visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    .hero-visual { position: relative; perspective: 900px; }
+    .photo-slot--hero { animation: sauna-float 8s ease-in-out infinite; box-shadow: 0 35px 90px rgba(0,0,0,.4); }
+    .hall-card:nth-child(2) .photo-slot, .photo-slot--rules { background-image: linear-gradient(180deg,transparent,rgba(20,14,10,.35)), url('https://upload.wikimedia.org/wikipedia/commons/f/f7/Smoke_sauna_stove_Utsjoki.JPG'); }
+    .photo-slot .slot-content { display:none; }
+    .hero-visual::after { content: ''; position: absolute; z-index: -1; inset: 7% -3% 9% 9%; border: 1px solid rgba(217,129,63,.55); border-radius: 28px; transform: rotateY(-15deg) rotateZ(3deg); animation: frame-float 8s ease-in-out infinite; pointer-events: none; }
+    @keyframes sauna-float { 0%,100% { transform: rotateY(-8deg) rotateX(3deg) translateY(0); } 50% { transform: rotateY(7deg) rotateX(-3deg) translateY(-14px); } }
+    @keyframes frame-float { 0%,100% { transform: rotateY(12deg) rotateZ(3deg) translateY(6px); } 50% { transform: rotateY(-12deg) rotateZ(-2deg) translateY(-8px); } }
+    .halls-grid .reveal:nth-child(2), .services-grid .reveal:nth-child(2), .services-grid .reveal:nth-child(5), .contacts-grid .reveal:nth-child(2) { transition-delay: .12s; }
+    .services-grid .reveal:nth-child(3), .services-grid .reveal:nth-child(6), .contacts-grid .reveal:nth-child(3) { transition-delay: .24s; }
+    @media (prefers-reduced-motion: reduce) { .photo-slot--hero, .hero-visual::after { animation: none; transform: none; } }
+
+    @media (max-width: 980px) {
+      .site-nav { gap: 18px; }
+      .site-nav a { font-size: 12px; }
+      .header-cta { display: none; }
+
+      .hero-grid,
+      .rules-layout,
+      .booking-layout { grid-template-columns: 1fr; }
+
+      .hero { padding-top: 124px; }
+      .hero-copy { max-width: 680px; }
+      .hero-visual { width: min(100%, 620px); }
+      .photo-slot--hero { height: 400px; min-height: 0; }
+
+      .services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .contacts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .contact-card:last-child { grid-column: 1 / -1; }
+      .booking-intro .section-lead { max-width: 620px; }
+    }
+
+    @media (max-width: 760px) {
+      .site-header { padding-block: 16px; }
+
+      .menu-toggle {
+        display: inline-flex;
+        flex: 0 0 auto;
+      }
+
+      .site-nav {
+        position: absolute;
+        top: calc(100% + 10px);
+        left: 20px;
+        right: 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 10px 18px;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: rgba(21, 15, 11, .97);
+        box-shadow: 0 24px 50px rgba(0, 0, 0, .35);
+        opacity: 0;
+        transform: translateY(-8px);
+        pointer-events: none;
+        transition: opacity .25s ease, transform .25s ease;
+      }
+
+      .site-nav.is-open {
+        opacity: 1;
+        transform: none;
+        pointer-events: auto;
+      }
+
+      .site-nav a {
+        padding: 12px 0;
+        border-bottom: 1px solid var(--line);
+        font-size: 14px;
+      }
+
+      .site-nav a:last-child { border-bottom: 0; }
+      .site-nav .nav-phone { display: block; color: var(--accent); }
+
+      .section-head {
+        display: block;
+      }
+
+      .section-lead { margin-top: 16px; }
+
+      .halls-grid { grid-template-columns: 1fr; }
+
+      .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .footer-note { text-align: left; }
+    }
+
+    @media (max-width: 560px) {
+      .container { padding-inline: 18px; }
+      .brand-name { font-size: 20px; }
+      .brand-sub { font-size: 8px; }
+
+      .hero {
+        padding-top: 118px;
+        padding-bottom: 56px;
+      }
+
+      .hero-title { font-size: clamp(46px, 14vw, 66px); }
+      .hero-lead { margin-top: 20px; }
+      .hero-actions { flex-direction: column; align-items: stretch; }
+      .hero-actions .btn { width: 100%; }
+      .photo-slot--hero { height: 320px; }
+      .slot-label { font-size: 21px; }
+
+      .section-title { font-size: clamp(34px, 9vw, 44px); }
+      .services-grid,
+      .contacts-grid,
+      .form-grid { grid-template-columns: 1fr; }
+
+      .contact-card:last-child { grid-column: auto; }
+      .field--full { grid-column: auto; }
+      .form-actions { align-items: stretch; flex-direction: column; }
+      .form-actions .btn { width: 100%; }
+      .form-fine { max-width: none; }
+      .hall-title-row { display: block; }
+      .hall-tag { display: block; margin-top: 8px; }
+      .photo-slot--rules { height: 220px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+
+      *, *::before, *::after {
+        animation-duration: .001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .001ms !important;
+      }
+
+      .steam i { display: none; }
+      body.js-enabled .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Тёплый Сруб — на главную">
+        <span class="brand-mark" aria-hidden="true">ТС</span>
+        <span>
+          <span class="brand-name">Тёплый Сруб</span>
+          <span class="brand-sub">баня по записи</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Основная навигация">
+        <a href="#halls">Залы</a>
+        <a href="#services">Услуги</a>
+        <a href="#rules">Правила</a>
+        <a href="#booking">Бронь</a>
+        <a href="#contacts">Контакты</a>
+        <a class="nav-phone" href="#contacts">Телефон уточняется</a>
+      </nav>
+
+      <a class="btn btn--primary header-cta" href="#booking">Забронировать</a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Открыть меню">
+        <span aria-hidden="true"></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="kicker">Пар, дерево и тишина</span>
+          <h1 class="hero-title" id="hero-title">Тёплый<br><em>Сруб</em></h1>
+          <p class="hero-lead">
+            Небольшая баня, где можно париться, отдыхать и разговаривать без спешки.
+            Выберите зал, удобное время — и приходите выдохнуть.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn--primary" href="#booking">Выбрать время</a>
+            <a class="btn btn--ghost" href="#halls">Посмотреть залы</a>
+          </div>
+          <p class="hero-note">Приём гостей только по записи</p>
+        </div>
+
+        <figure class="hero-visual">
+          <div class="photo-slot photo-slot--hero" aria-hidden="true">
+            <div class="steam">
+              <i style="--x:8%; --w:40%; --h:46%; --d:0s; --drift:34px;"></i>
+              <i style="--x:36%; --w:32%; --h:54%; --d:2.8s; --drift:-28px;"></i>
+              <i style="--x:66%; --w:38%; --h:42%; --d:5.4s; --drift:22px;"></i>
+            </div>
+            <div class="slot-content">
+              <span class="slot-icon">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M4 8.5h3l1.6-2h6.8l1.6 2h3v10H4v-10Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+                  <circle cx="12" cy="13.5" r="3.2" stroke="currentColor" stroke-width="1.4"/>
+                </svg>
+              </span>
+              <span class="slot-label">Место под фото</span>
+              <span class="slot-hint">пока без снимка</span>
+            </div>
+          </div>
+          <figcaption class="photo-caption">
+            Иллюстративное фото сауны Amantaka: <a href="https://commons.wikimedia.org/wiki/File:Sauna_of_the_spa_at_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg">Basile Morin / Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="halls" aria-labelledby="halls-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="kicker">Пространства</span>
+            <h2 class="section-title" id="halls-title">Два зала под разное настроение</h2>
+          </div>
+          <p class="section-lead">
+            Камерный вечер вдвоём или встреча с друзьями — у каждого зала свой характер,
+            но общее одно: теплое дерево и неспешный пар.
+          </p>
+        </div>
+
+        <div class="halls-grid">
+          <article class="hall-card reveal">
+            <figure>
+              <div class="photo-slot photo-slot--hall" aria-hidden="true">
+                <div class="steam">
+                  <i style="--x:18%; --w:42%; --h:50%; --d:1s; --drift:26px;"></i>
+                  <i style="--x:62%; --w:34%; --h:44%; --d:4.6s; --drift:-20px;"></i>
+                </div>
+                <div class="slot-content">
+                  <span class="slot-icon">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M4 8.5h3l1.6-2h6.8l1.6 2h3v10H4v-10Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+                      <circle cx="12" cy="13.5" r="3.2" stroke="currentColor" stroke-width="1.4"/>
+                    </svg>
+                  </span>
+                  <span class="slot-label">Место под фото</span>
+                </div>
+              </div>
+              <figcaption class="photo-caption">
+                Иллюстративное фото сауны Amantaka: <a href="https://commons.wikimedia.org/wiki/File:Sauna_of_the_spa_at_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg">Basile Morin / Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
+              </figcaption>
+            </figure>
+
+            <div class="hall-body">
+              <div class="hall-title-row">
+                <h3>Кедровый</h3>
+                <span class="hall-tag">камерный</span>
+              </div>
+              <p class="hall-description">Тихий зал с мягким деревом — для неспешного вечера и разговоров без лишнего шума.</p>
+
+              <div class="specs">
+                <div class="spec-row">
+                  <span class="spec-label">Вместимость</span>
+                  <span class="spec-value">до 4 гостей</span>
+                </div>
+                <div class="spec-row">
+                  <span class="spec-label">Цена за час</span>
+                  <span class="spec-value spec-value--accent">2 500 ₽</span>
+                </div>
+              </div>
+
+              <p class="amenities-title">Что есть внутри</p>
+              <ul class="amenities">
+                <li>Парная</li>
+                <li>Душевая</li>
+                <li>Зона отдыха</li>
+                <li>Чайник</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="hall-card reveal">
+            <figure>
+              <div class="photo-slot photo-slot--hall" aria-hidden="true">
+                <div class="steam">
+                  <i style="--x:12%; --w:38%; --h:48%; --d:0s; --drift:30px;"></i>
+                  <i style="--x:56%; --w:40%; --h:52%; --d:3.6s; --drift:-24px;"></i>
+                </div>
+                <div class="slot-content">
+                  <span class="slot-icon">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M4 8.5h3l1.6-2h6.8l1.6 2h3v10H4v-10Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+                      <circle cx="12" cy="13.5" r="3.2" stroke="currentColor" stroke-width="1.4"/>
+                    </svg>
+                  </span>
+                  <span class="slot-label">Место под фото</span>
+                </div>
+              </div>
+              <figcaption class="photo-caption">
+                Иллюстративное фото банной печи: <a href="https://commons.wikimedia.org/wiki/File:Smoke_sauna_stove_Utsjoki.JPG">MattiPaavola / Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.
+              </figcaption>
+            </figure>
+
+            <div class="hall-body">
+              <div class="hall-title-row">
+                <h3>Дубовый</h3>
+                <span class="hall-tag">просторный</span>
+              </div>
+              <p class="hall-description">Больше места для компании: парная, стол и прохладная вода рядом с жаром.</p>
+
+              <div class="specs">
+                <div class="spec-row">
+                  <span class="spec-label">Вместимость</span>
+                  <span class="spec-value">до 8 гостей</span>
+                </div>
+                <div class="spec-row">
+                  <span class="spec-label">Цена за час</span>
+                  <span class="spec-value spec-value--accent">4 000 ₽</span>
+                </div>
+              </div>
+
+              <p class="amenities-title">Что есть внутри</p>
+              <ul class="amenities">
+                <li>Парная</li>
+                <li>Душевая</li>
+                <li>Предбанник</li>
+                <li>Стол</li>
+                <li>Прохладный бассейн</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+
+        <p class="price-note">Цены указаны ориентировочно и уточняются при подтверждении брони.</p>
+      </div>
+    </section>
+
+    <section class="section" id="services" aria-labelledby="services-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="kicker">Дополнения</span>
+            <h2 class="section-title" id="services-title">Небольшие радости к визиту</h2>
+          </div>
+          <p class="section-lead">
+            Ничего лишнего — только то, что делает пар мягче, а отдых — дольше.
+            Состав и стоимость дополнительных услуг уточняются при бронировании.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card reveal">
+            <div class="service-icon" aria-hidden="true">✦</div>
+            <h3>Веник к пару</h3>
+            <p>Берёзовый или дубовый — подберём под ваш ритм и настроение.</p>
+          </article>
+          <article class="service-card reveal">
+            <div class="service-icon" aria-hidden="true">❋</div>
+            <h3>Аромат леса</h3>
+            <p>Лёгкий запах хвои и трав, который не спорит с деревом.</p>
+          </article>
+          <article class="service-card reveal">
+            <div class="service-icon" aria-hidden="true">◡</div>
+            <h3>Чайный столик</h3>
+            <p>Тёплый настой и тишина после парной, когда никуда не хочется.</p>
+          </article>
+          <article class="service-card reveal">
+            <div class="service-icon" aria-hidden="true">~</div>
+            <h3>Прохладная вода</h3>
+            <p>Освежающий душ или бассейн перед спокойным отдыхом.</p>
+          </article>
+          <article class="service-card reveal">
+            <div class="service-icon" aria-hidden="true">☾</div>
+            <h3>Приглушённый свет</h3>
+            <p>Мягкое освещение, чтобы вечер не заканчивался вместе с паром.</p>
+          </article>
+          <article class="service-card reveal">
+            <div class="service-icon" aria-hidden="true">▤</div>
+            <h3>Вещи и полотенца</h3>
+            <p>Место для одежды и всё нужное для парильного вечера.</p>
+          </article>
+        </div>
+
+        <p class="services-note">Стоимость дополнительных услуг не включена в цену часа и уточняется отдельно.</p>
+      </div>
+    </section>
+
+    <section class="section" id="rules" aria-labelledby="rules-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="kicker">Этикет</span>
+            <h2 class="section-title" id="rules-title">Как у нас отдыхают</h2>
+          </div>
+          <p class="section-lead">Небольшой порядок, чтобы каждому гостю было спокойно и комфортно.</p>
+        </div>
+
+        <div class="rules-layout">
+          <div class="rules-aside reveal">
+            <h3>Печь, дерево и уважение</h3>
+            <p>Нам важно сохранить тихую атмосферу зала. Поэтому нескольких простых правил достаточно.</p>
+
+            <figure>
+              <div class="photo-slot photo-slot--rules" aria-hidden="true">
+                <div class="steam">
+                  <i style="--x:24%; --w:36%; --h:48%; --d:1.6s; --drift:24px;"></i>
+                  <i style="--x:64%; --w:34%; --h:44%; --d:5s; --drift:-20px;"></i>
+                </div>
+                <div class="slot-content">
+                  <span class="slot-icon">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M4 8.5h3l1.6-2h6.8l1.6 2h3v10H4v-10Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+                      <circle cx="12" cy="13.5" r="3.2" stroke="currentColor" stroke-width="1.4"/>
+                    </svg>
+                  </span>
+                  <span class="slot-label">Место под фото</span>
+                </div>
+              </div>
+              <figcaption class="photo-caption">
+                Иллюстративное фото банной печи: <a href="https://commons.wikimedia.org/wiki/File:Smoke_sauna_stove_Utsjoki.JPG">MattiPaavola / Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.
+              </figcaption>
+            </figure>
+          </div>
+
+          <ul class="rules-list reveal">
+            <li>Приезжайте вовремя: сеанс начинается с вашего захода в зал.</li>
+            <li>В парной — без обуви и лишних вещей.</li>
+            <li>Внутри не распиваем алкоголь — бережём пар и порядок.</li>
+            <li>Бережно отнеситесь к дереву и печи: не ставьте вещи на полки.</li>
+            <li>Если приходите с детьми, будьте рядом с ними весь визит.</li>
+            <li>После отдыха оставьте зал в том виде, в котором хотели бы увидеть его сами.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="booking" aria-labelledby="booking-title">
+      <div class="container booking-layout">
+        <div class="booking-intro reveal">
+          <span class="kicker">Бронь</span>
+          <h2 class="section-title" id="booking-title">Забронируйте своё время</h2>
+          <p class="section-lead">
+            Выберите зал и длительность визита — калькулятор мгновенно покажет ориентировочную стоимость. Для бронирования позвоните по номеру в контактах.
+          </p>
+
+          <div class="booking-benefits">
+            <div><span aria-hidden="true"></span>Только по записи — без случайных гостей.</div>
+            <div><span aria-hidden="true"></span>Расчёт обновляется сразу при выборе.</div>
+            <div><span aria-hidden="true"></span>Точную доступность уточняйте по телефону.</div>
+          </div>
+        </div>
+
+        <div class="form-card reveal" aria-label="Калькулятор стоимости посещения">
+          <h3 class="form-card-title">Рассчитайте стоимость отдыха</h3>
+          <div class="form-grid">
+            <div class="field">
+              <label for="book-hall">Зал</label>
+              <select id="book-hall"><option value="kedar">Кедровый — до 4 гостей</option><option value="dub">Дубовый — до 8 гостей</option></select>
+            </div>
+            <div class="field">
+              <label for="book-hours">Продолжительность</label>
+              <select id="book-hours"><option value="2">2 часа</option><option value="3">3 часа</option><option value="4">4 часа</option><option value="5">5 часов</option><option value="6">6 часов</option></select>
+            </div>
+          </div>
+          <p class="form-status form-status--ok" id="booking-estimate" role="status" aria-live="polite"></p>
+          <p class="form-fine">Стоимость ориентировочная. Чтобы узнать свободное время и договориться о визите, позвоните нам.</p>
+          <a class="btn btn--primary" style="margin-top:22px" href="#contacts">Контакты для звонка: добавьте номер</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contacts" aria-labelledby="contacts-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="kicker">Связь</span>
+            <h2 class="section-title" id="contacts-title">Если нужна помощь с бронью</h2>
+          </div>
+          <p class="section-lead">Позвоните, чтобы уточнить свободные даты и детали визита.</p>
+        </div>
+
+        <div class="contacts-grid">
+          <article class="contact-card contact-card--accent reveal">
+            <span class="contact-label">Телефон</span>
+            <span class="contact-value">+7 (___) ___-__-__</span>
+            <p>Добавьте рабочий номер для связи и уточнения свободных дат.</p>
+          </article>
+
+          <article class="contact-card reveal">
+            <span class="contact-label">Местоположение</span>
+            <p class="contact-value">Уточняется при брони</p>
+            <p>Точное место и ориентиры сообщим при подтверждении визита.</p>
+          </article>
+
+          <article class="contact-card reveal">
+            <span class="contact-label">Приём</span>
+            <p class="contact-value">По записи</p>
+            <p>Залы свободны только в забронированное время.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="footer-brand">Тёплый Сруб</span>
+      <p class="footer-note">
+        <strong>Демонстрационный проект.</strong><br>
+        Вымышленная баня · контактный номер необходимо добавить.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* Мобильное меню */
+      var menuToggle = document.querySelector('.menu-toggle');
+      var nav = document.querySelector('#site-nav');
+
+      function closeMenu() {
+        if (!nav || !menuToggle) return;
+        nav.classList.remove('is-open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.setAttribute('aria-label', 'Открыть меню');
+      }
+
+      if (menuToggle && nav) {
+        menuToggle.addEventListener('click', function () {
+          var isOpen = nav.classList.toggle('is-open');
+          menuToggle.setAttribute('aria-expanded', String(isOpen));
+          menuToggle.setAttribute('aria-label', isOpen ? 'Закрыть меню' : 'Открыть меню');
+        });
+
+        nav.querySelectorAll('a').forEach(function (link) {
+          link.addEventListener('click', closeMenu);
+        });
+
+        document.addEventListener('keydown', function (event) {
+          if (event.key === 'Escape') closeMenu();
+        });
+      }
+
+      /* Мягкое появление блоков */
+      var revealItems = document.querySelectorAll('.reveal');
+
+      if ('IntersectionObserver' in window) {
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+        revealItems.forEach(function (item) { observer.observe(item); });
+      } else {
+        revealItems.forEach(function (item) { item.classList.add('is-visible'); });
+      }
+
+      /* Калькулятор стоимости — без отправки заявки */
+      var hallSelect = document.querySelector('#book-hall');
+      var hoursSelect = document.querySelector('#book-hours');
+      var estimate = document.querySelector('#booking-estimate');
+      var hourlyRates = { kedar: 2500, dub: 4000 };
+      function updateEstimate() {
+        var total = hourlyRates[hallSelect.value] * Number(hoursSelect.value);
+        estimate.textContent = 'Предварительная стоимость: ' + new Intl.NumberFormat('ru-RU').format(total) + ' ₽ за ' + hoursSelect.value + ' ч.';
+      }
+      hallSelect.addEventListener('change', updateEstimate);
+      hoursSelect.addEventListener('change', updateEstimate);
+      updateEstimate();
+      document.body.classList.add('js-enabled');
+
+    })();
+  </script>
+</body>
+</html>

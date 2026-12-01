@@ -1,0 +1,16 @@
+# Local/editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+.env
+__pycache__/
+
+# Keep portfolio project selection focused; other experiments stay local
+arena-shooter/
+arena-shooter-3d/
+echo-prank-bot/
+habit-bot/
+my-ideas/
+secure-dev-lecture/
